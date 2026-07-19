@@ -1,0 +1,31 @@
+version: "1.0"
+
+containers:
+  - name: rasa
+    image: "${OCIR_REGION}.ocir.io/${OCIR_TENANCY}/rasa-chatbot:latest"
+    resourceLimits:
+      memoryLimitInMBs: 4096
+      vcpusLimit: 1
+    environmentVariables:
+      RASA_TELEMETRY_ENABLED: "false"
+      RASA_HOST: "0.0.0.0"
+      RASA_PORT: "5005"
+    ports:
+      - containerPort: 5005
+        protocol: TCP
+    volumeMounts:
+      - mountPath: "/app/models"
+        volumeName: "rasa-models"
+
+volumes:
+  - name: "rasa-models"
+    type: "EMULATED_VOLUME"
+    sizeInMBs: 10240
+
+displayName: "rasa-chatbot"
+compartmentId: "${OCI_COMPARTMENT_ID}"
+availabilityDomain: "${OCI_AVAILABILITY_DOMAIN}"
+shape: "CI.Standard.E4.Flex"
+shapeConfig:
+  ocpus: 1
+  memoryInGBs: 4

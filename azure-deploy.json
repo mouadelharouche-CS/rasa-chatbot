@@ -1,0 +1,104 @@
+{
+  "$schema": "https://aka.ms/azure/bicep/schema",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Deployment template for Rasa chatbot on Azure Container Instances"
+  },
+  "parameters": {
+    "containerGroupName": {
+      "type": "string",
+      "defaultValue": "rasa-chatbot-group",
+      "metadata": {
+        "description": "Name of the container group"
+      }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]",
+      "metadata": {
+        "description": "Location for resources"
+      }
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.ContainerInstance/containerGroups",
+      "apiVersion": "2021-09-01",
+      "name": "[parameters('containerGroupName')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "containers": [
+          {
+            "name": "rasa",
+            "properties": {
+              "image": "python:3.10-slim",
+              "resources": {
+                "requests": {
+                  "cpu": 1.0,
+                  "memoryInGb": 2.0
+                }
+              },
+              "ports": [
+                {
+                  "port": 5005,
+                  "protocol": "TCP"
+                }
+              ],
+              "environmentVariables": [
+                {
+                  "name": "RASA_TELEMETRY_ENABLED",
+                  "value": "false"
+                }
+              ],
+              "command": [
+                "sh",
+                "-c",
+                "pip install rasa && rasa train && rasa run --enable-api --cors '*' --port 5005"
+              ]
+            }
+          },
+          {
+            "name": "web",
+            "properties": {
+              "image": "nginx:alpine",
+              "resources": {
+                "requests": {
+                  "cpu": 0.5,
+                  "memoryInGb": 0.5
+                }
+              },
+              "ports": [
+                {
+                  "port": 80,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          }
+        ],
+        "osType": "Linux",
+        "restartPolicy": "Always",
+        "ipAddress": {
+          "type": "Public",
+          "ports": [
+            {
+              "port": 5005,
+              "protocol": "TCP"
+            },
+            {
+              "port": 80,
+              "protocol": "TCP"
+            }
+          ],
+          "dnsNameLabel": "rasa-chatbot"
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "containerUrl": {
+      "type": "string",
+      "value": "[concat('http://', reference(resourceId('Microsoft.ContainerInstance/containerGroups', parameters('containerGroupName'))).ipAddress.fqdn)]"
+    }
+  }
+}

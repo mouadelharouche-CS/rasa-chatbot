@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: rasa-chatbot
+    runtime: docker
+    repo: https://github.com/YOUR_USERNAME/rasa-chatbot
+    dockerfile: ./Dockerfile.rasa
+    envVars:
+      - key: RASA_PORT
+        value: 5005
+      - key: RASA_HOST
+        value: 0.0.0.0
+      - key: RASA_TELEMETRY_ENABLED
+        value: "false"
+    ports:
+      - number: 5005
+        startingEnvVar: RASA_PORT
+
+  - type: web
+    name: web-interface
+    runtime: docker
+    dockerfile: ./Dockerfile.web
+    ports:
+      - number: 80
+        startingEnvVar: PORT

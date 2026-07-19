@@ -1,0 +1,36 @@
+version: "3.1"
+nlu:
+  - intent: salutation
+    examples: |
+      - bonjour
+      - salut
+      - hello
+      - bonsoir
+      - hey
+
+  - intent: au_revoir
+    examples: |
+      - au revoir
+      - bye
+      - à plus
+      - merci, à bientôt
+
+  - intent: aide
+    examples: |
+      - aide
+      - help
+      - que peux-tu faire ?
+      - comment tu m'aides ?
+
+  - intent: humeur
+    examples: |
+      - je vais bien
+      - je suis triste
+      - je me sens bien
+      - ça va
+
+  - intent: inform
+    examples: |
+      - je veux des informations
+      - parle-moi de toi
+      - dis-moi quelque chose

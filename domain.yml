@@ -1,0 +1,24 @@
+version: "3.1"
+
+intents:
+  - salutation
+  - au_revoir
+  - aide
+  - humeur
+  - inform
+
+responses:
+  utter_salutation:
+    - text: "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
+  utter_au_revoir:
+    - text: "Au revoir !"
+  utter_aide:
+    - text: "Je peux répondre à vos questions simples. Essayez de me dire bonjour ou demandez de l'aide."
+  utter_humeur:
+    - text: "Je suis là pour vous aider."
+  utter_default:
+    - text: "Désolé, je n'ai pas compris."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

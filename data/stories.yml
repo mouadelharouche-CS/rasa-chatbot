@@ -1,0 +1,21 @@
+version: "3.1"
+stories:
+  - story: salutation
+    steps:
+      - intent: salutation
+      - action: utter_salutation
+
+  - story: au revoir
+    steps:
+      - intent: au_revoir
+      - action: utter_au_revoir
+
+  - story: aide
+    steps:
+      - intent: aide
+      - action: utter_aide
+
+  - story: humeur
+    steps:
+      - intent: humeur
+      - action: utter_humeur
